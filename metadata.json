@@ -1,0 +1,7 @@
+{
+  "name": "M Player",
+  "description": "A sleek, cinematic music player for discovering and streaming audiophile music.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
+

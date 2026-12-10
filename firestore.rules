@@ -1,0 +1,44 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{uid} {
+      allow read, create, update:
+        if request.auth != null
+        && request.auth.uid == uid;
+
+      match /playlists/{playlistId} {
+        allow read, create, update, delete:
+          if request.auth != null
+          && request.auth.uid == uid;
+      }
+
+      match /likedSongs/{songId} {
+        allow read, create, update, delete:
+          if request.auth != null
+          && request.auth.uid == uid;
+      }
+
+      match /history/{songId} {
+        allow read, create, update, delete:
+          if request.auth != null
+          && request.auth.uid == uid;
+      }
+    }
+
+    match /songs/{songId} {
+      // Global catalogue: anyone can read songs
+      allow read: if true;
+      // Authenticated users can upload new songs with valid required fields
+      allow create: if request.auth != null
+        && request.resource.data.title is string
+        && request.resource.data.title.size() > 0
+        && request.resource.data.audioUrl is string
+        && request.resource.data.audioUrl.size() > 0;
+      // Only authenticated users can update songs
+      allow update: if request.auth != null;
+      // Never expose unrestricted deletes
+      allow delete: if false;
+    }
+  }
+}

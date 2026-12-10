@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">M Player</string>
+    <string name="playback_notification_channel_name">M Player Music Playback</string>
+    <string name="playback_notification_channel_desc">Music playback controls and notification</string>
+</resources>
